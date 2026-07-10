@@ -1,0 +1,200 @@
+// Static tracker/domain -> category snapshot for v1.
+//
+// PROVENANCE & LICENSING (read this before replacing or extending the list):
+// This is a hand-curated compilation based on public, widely-documented knowledge of
+// which companies operate which tracking/advertising/analytics domains (e.g. "doubleclick.net
+// is Google's ad-serving domain" is a fact reported everywhere, not a creative work).
+// It is NOT a redistribution of any third-party tracker-blocklist dataset. Two well-known
+// datasets were evaluated and deliberately NOT bundled here:
+//   - DuckDuckGo Tracker Radar: licensed CC BY-NC-SA 4.0 -- the NonCommercial clause makes
+//     it unsafe to bundle in an extension without checking every future distribution channel
+//     against "non-commercial use", and ShareAlike would require this whole project to carry
+//     the same license. Flagged as too restrictive for a general-purpose v1 bundle.
+//   - EasyList / EasyPrivacy: dual-licensed CC BY-SA / GPL. No NonCommercial clause, but
+//     verbatim redistribution still carries copyleft (ShareAlike/GPL) and attribution
+//     obligations ("The EasyList authors (https://easylist.to/)") that a bundled derivative
+//     snapshot would inherit. Not used verbatim for that reason.
+//
+// This snapshot is intentionally "reasonably sized" per the v1 scope (~180 entries across
+// 4 categories) rather than exhaustive. To refresh/expand it later with a real dataset:
+//   1. Pull EasyList (ads) + EasyPrivacy (tracking) + Fanboy's Social List (social) from
+//      https://easylist.to/ , respect the CC BY-SA/GPL terms (keep attribution, share
+//      derivative data under the same license), and write a small build script that
+//      extracts the `||domain.tld^` domain-anchor rules into this same
+//      { "domain": "category" } shape.
+//   2. Or request a commercial-use license from DuckDuckGo for Tracker Radar if this
+//      project ever needs its much larger, actively-maintained domain set.
+// Either way, keep the shape of this file (flat domain -> category string) so
+// classifier lookups in background.js don't need to change.
+export const TRACKER_DOMAINS = {
+  // --- Advertising ---
+  'doubleclick.net': 'advertising',
+  'googlesyndication.com': 'advertising',
+  'googleadservices.com': 'advertising',
+  'google-analytics.com': 'analytics',
+  'adservice.google.com': 'advertising',
+  'googletagservices.com': 'advertising',
+  'adnxs.com': 'advertising',
+  'rubiconproject.com': 'advertising',
+  'pubmatic.com': 'advertising',
+  'criteo.com': 'advertising',
+  'criteo.net': 'advertising',
+  'taboola.com': 'advertising',
+  'outbrain.com': 'advertising',
+  'mgid.com': 'advertising',
+  'media.net': 'advertising',
+  'advertising.com': 'advertising',
+  'adsrvr.org': 'advertising',
+  'amazon-adsystem.com': 'advertising',
+  'bidswitch.net': 'advertising',
+  'casalemedia.com': 'advertising',
+  'contextweb.com': 'advertising',
+  'openx.net': 'advertising',
+  'smartadserver.com': 'advertising',
+  'yieldmo.com': 'advertising',
+  'sharethrough.com': 'advertising',
+  'indexww.com': 'advertising',
+  '33across.com': 'advertising',
+  'spotxchange.com': 'advertising',
+  'tremorhub.com': 'advertising',
+  'teads.tv': 'advertising',
+  'adform.net': 'advertising',
+  'adroll.com': 'advertising',
+  'bidr.io': 'advertising',
+  'districtm.io': 'advertising',
+  'gumgum.com': 'advertising',
+  'sovrn.com': 'advertising',
+  'loopme.com': 'advertising',
+  'applovin.com': 'advertising',
+  'vungle.com': 'advertising',
+  'ironsrc.com': 'advertising',
+  'inmobi.com': 'advertising',
+  'chartboost.com': 'advertising',
+  'flashtalking.com': 'advertising',
+  'bat.bing.com': 'advertising',
+  'ads.linkedin.com': 'advertising',
+  'px.ads.linkedin.com': 'advertising',
+  'tr.snapchat.com': 'advertising',
+  'analytics.tiktok.com': 'advertising',
+  'ct.pinterest.com': 'advertising',
+  'demdex.net': 'advertising',
+  'omtrdc.net': 'advertising',
+  'mathtag.com': 'advertising',
+  'krxd.net': 'advertising',
+  'bluekai.com': 'advertising',
+  'yahoo.com': 'advertising',
+  'yieldlab.net': 'advertising',
+  'adition.com': 'advertising',
+  'zemanta.com': 'advertising',
+  'revcontent.com': 'advertising',
+  'mediavine.com': 'advertising',
+  'ezoic.net': 'advertising',
+  'adthrive.com': 'advertising',
+  'connatix.com': 'advertising',
+  'moatads.com': 'advertising',
+  'serving-sys.com': 'advertising',
+  'adsymptotic.com': 'advertising',
+  'exponential.com': 'advertising',
+  'undertone.com': 'advertising',
+  'triplelift.com': 'advertising',
+  'lijit.com': 'advertising',
+  'springserve.com': 'advertising',
+
+  // --- Analytics ---
+  'googletagmanager.com': 'analytics',
+  'analytics.google.com': 'analytics',
+  'segment.com': 'analytics',
+  'segment.io': 'analytics',
+  'mixpanel.com': 'analytics',
+  'amplitude.com': 'analytics',
+  'heap.io': 'analytics',
+  'heapanalytics.com': 'analytics',
+  'hotjar.com': 'analytics',
+  'fullstory.com': 'analytics',
+  'mouseflow.com': 'analytics',
+  'crazyegg.com': 'analytics',
+  'clicktale.net': 'analytics',
+  'quantserve.com': 'analytics',
+  'scorecardresearch.com': 'analytics',
+  'chartbeat.com': 'analytics',
+  'chartbeat.net': 'analytics',
+  'newrelic.com': 'analytics',
+  'nr-data.net': 'analytics',
+  'pingdom.net': 'analytics',
+  'statcounter.com': 'analytics',
+  'clarity.ms': 'analytics',
+  'matomo.cloud': 'analytics',
+  'cloudflareinsights.com': 'analytics',
+  'parsely.com': 'analytics',
+  'optimizely.com': 'analytics',
+  'vwo.com': 'analytics',
+  'abtasty.com': 'analytics',
+  'adobedtm.com': 'analytics',
+  '2o7.net': 'analytics',
+  'omniture.com': 'analytics',
+  'woopra.com': 'analytics',
+  'kissmetrics.com': 'analytics',
+  'piwik.pro': 'analytics',
+  'clicky.com': 'analytics',
+  'getclicky.com': 'analytics',
+  'sentry.io': 'analytics',
+  'bugsnag.com': 'analytics',
+  'logrocket.com': 'analytics',
+  'smartlook.com': 'analytics',
+  'luckyorange.com': 'analytics',
+  'inspectlet.com': 'analytics',
+  'yandex.ru': 'analytics',
+  'mc.yandex.ru': 'analytics',
+  'baidu.com': 'analytics',
+  'hm.baidu.com': 'analytics',
+
+  // --- Social ---
+  'connect.facebook.net': 'social',
+  'facebook.com': 'social',
+  'facebook.net': 'social',
+  'platform.twitter.com': 'social',
+  'syndication.twitter.com': 'social',
+  'twitter.com': 'social',
+  'x.com': 'social',
+  'platform.linkedin.com': 'social',
+  'linkedin.com': 'social',
+  'pinterest.com': 'social',
+  'widgets.pinterest.com': 'social',
+  'disqus.com': 'social',
+  'disquscdn.com': 'social',
+  'addthis.com': 'social',
+  'sharethis.com': 'social',
+  'vk.com': 'social',
+  'ok.ru': 'social',
+  'tiktok.com': 'social',
+  'embed.tiktok.com': 'social',
+  'snapchat.com': 'social',
+  'instagram.com': 'social',
+  'reddit.com': 'social',
+  'redditstatic.com': 'social',
+  'whatsapp.com': 'social',
+  'tumblr.com': 'social',
+
+  // --- Fingerprinting / device-identity vendors ---
+  // These are dedicated fraud-prevention / device-fingerprinting products -- their entire
+  // business model is deriving a stable device or user identifier from browser signals,
+  // so any presence of these domains on a page is a strong, direct signal (not a heuristic).
+  'fingerprintjs.com': 'fingerprinting',
+  'fpjs.io': 'fingerprinting',
+  'fingerprint.com': 'fingerprinting',
+  'threatmetrix.com': 'fingerprinting',
+  'iesnare.com': 'fingerprinting',
+  'maxmind.com': 'fingerprinting',
+  'seon.io': 'fingerprinting',
+  'sift.com': 'fingerprinting',
+  'siftscience.com': 'fingerprinting',
+  'forter.com': 'fingerprinting',
+  'riskified.com': 'fingerprinting',
+  'distilnetworks.com': 'fingerprinting',
+  'perimeterx.net': 'fingerprinting',
+  'datadome.co': 'fingerprinting',
+  'signifyd.com': 'fingerprinting',
+  'arkoselabs.com': 'fingerprinting',
+  'nudata.security': 'fingerprinting',
+  'kount.net': 'fingerprinting',
+};
